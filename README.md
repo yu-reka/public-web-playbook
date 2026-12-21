@@ -11,6 +11,7 @@
 | 폴더 | 내용 |
 | --- | --- |
 | [docs/lessons-learned/](docs/lessons-learned/kpt-draft.md) | 출발점이 된 프로젝트 회고(KPT) 초안 |
+| [examples/](examples/README.md) | 따라 해 보기: 가상 사이트로 기획 단계를 채운 예시 |
 | [docs/process/](docs/process/README.md) | 9단계 구축 프로세스. 단계마다 목적, 들어가는/나가는 조건, 산출물, 점검 목록, 자주 한 실수 |
 | [docs/process/standards.md](docs/process/standards.md) | 공공 기준 지도: 웹 접근성(KWCAG 2.2), 개인정보 보호법·처리방침, 안전성 확보조치, 보안약점 진단, 영향평가 등이 어느 단계에 붙는지와 출처 |
 | [templates/](templates/) | 문서 양식 10종: 정의서, 확인 질문, 일정·위험, QA·보안·배포 점검표, 인계서, 사고→규칙, 회고, PR |

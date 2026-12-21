@@ -1,0 +1,25 @@
+#!/bin/sh
+# 커밋 전 검사(어떤 AI 도구·편집기를 쓰든 git commit 때 돎)
+#
+# 설치: git config core.hooksPath harness/git-hooks
+# 끄기: git config --unset core.hooksPath
+#
+# Claude Code 의 훅은 Claude Code 안에서만 돕니다. 다른 도구(Codex, Cursor, Copilot 등)나
+# 사람이 직접 커밋할 때도 같은 선을 지키려면 이 Git 훅을 켭니다.
+# 급할 때 git commit --no-verify 로 건너뛸 수 있지만, 건너뛴 이유를 PR 본문에 적습니다.
+
+root=$(git rev-parse --show-toplevel) || exit 1
+cd "$root" || exit 1
+
+# 1. 비밀값·개인정보 흔적과 다음 커밋 작성자 메일(공개 저장소일 때 특히)
+python3 harness/scripts/check_public_safety.py . || {
+  echo "커밋 중단: 공개 전 검사에서 찾은 것이 있습니다. 위 파일·줄을 열어 확인하세요."
+  exit 1
+}
+
+# 2. 지우는 DB 변경이 커밋에 들어가면 알림(막지는 않음)
+# harness/ 는 차단 규칙 문자열 자체를 담고 있어 뺌
+if git diff --cached -U0 -- . ':(exclude)harness' ':(exclude)tests' | grep -Eiq '^\+.*\b(DROP[[:space:]]+(TABLE|COLUMN|DATABASE)|TRUNCATE)\b'; then
+  echo "알림: 지우는 DB 변경(DROP/TRUNCATE)이 들어 있습니다. 사람에게 먼저 확인받았는지 PR 본문에 적으세요."
+fi
+exit 0

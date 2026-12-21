@@ -1,0 +1,43 @@
+# 단계 마감 PR 검사(GitHub Actions 예시)
+#
+# 쓰는 법
+#   1. 이 파일을 프로젝트의 .github/workflows/stage-gate.yml 로 복사
+#   2. 단계 문서를 프로젝트에 복사해 둔 폴더를 STAGE_DIR 에 적음(기본 docs/stages)
+#   3. 단계를 마치는 PR에 `stage-exit` 라벨을 붙이면, 그 PR에서 바뀐 단계 문서의
+#      "나가는 조건" 체크박스가 모두 [x] 인지 확인. 남은 것이 있으면 실패
+#
+# 라벨이 없는 보통 PR에서는 돌지 않습니다(자동 검사 사용량 절약).
+
+name: stage-gate
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+
+permissions:
+  contents: read
+
+env:
+  STAGE_DIR: docs/stages
+
+jobs:
+  gate:
+    if: contains(github.event.pull_request.labels.*.name, 'stage-exit')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 바뀐 단계 문서의 나가는 조건 확인
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changed=$(git diff --name-only "$BASE_SHA"...HEAD -- "$STAGE_DIR" | grep '\.md$' || true)
+          if [ -z "$changed" ]; then
+            echo "stage-exit 라벨이 있지만 $STAGE_DIR 아래 바뀐 단계 문서가 없습니다. 마치는 단계 문서의 체크박스를 이 PR에서 채우세요."
+            exit 1
+          fi
+          python3 harness/scripts/stage_gate.py $changed

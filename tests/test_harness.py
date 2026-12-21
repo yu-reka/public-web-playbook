@@ -13,6 +13,8 @@ sys.path.insert(0, os.path.join(ROOT, "harness", "scripts"))
 import check_public_safety  # noqa: E402
 import check_doc_freshness  # noqa: E402
 import ci_budget  # noqa: E402
+import check_retention  # noqa: E402
+import sync_agent_rules  # noqa: E402
 import guard_dangerous_bash  # noqa: E402
 import guard_sensitive_writes  # noqa: E402
 import stage_gate  # noqa: E402
@@ -132,6 +134,47 @@ class CiBudget(unittest.TestCase):
         self.assertLess(ci_budget.estimate(8, 2, 4, docs_share=0.5, docs_minutes=1), ci_budget.estimate(8, 2, 4))
         self.assertEqual(ci_budget.main(["--prs-per-day", "2", "--minutes", "3"]), 0)
         self.assertEqual(ci_budget.main(["--prs-per-day", "20", "--minutes", "8"]), 1)
+
+
+class Retention(unittest.TestCase):
+    def test_parse(self):
+        self.assertEqual(check_retention.ko_days("3년"), 1095)
+        self.assertEqual(check_retention.ko_days("1년 6개월"), 545)
+        self.assertIsNone(check_retention.ko_days("회원 탈퇴 시까지"))
+        self.assertEqual(check_retention.config_days("P30D", "days"), 30)
+        self.assertEqual(check_retention.config_days("6", "months"), 180)
+        self.assertEqual(check_retention.config_days("2y", "days"), 730)
+
+    def test_compare(self):
+        with tempfile.TemporaryDirectory() as d:
+            def w(name, text):
+                with open(os.path.join(d, name), "w", encoding="utf-8") as fh:
+                    fh.write(text)
+            w("policy.md", "| 항목 | 보관 |\n| --- | --- |\n| 문의 접수 | 3년 |\n| 접속기록 | 1년 |\n")
+            w("app.yml", "app:\n  retention:\n    inquiry-days: 1095\n")
+            w("app.env", "export LOG_MONTHS=6\n")
+            spec = {"policy": "policy.md", "items": [
+                {"name": "문의", "policy_row": "문의", "config": "app.yml", "key": "app.retention.inquiry-days"}]}
+            w("map.json", json.dumps(spec))
+            self.assertEqual(check_retention.main([os.path.join(d, "map.json")]), 0)
+            spec["items"].append({"name": "접속기록", "policy_row": "접속기록", "config": "app.env",
+                                  "key": "LOG_MONTHS", "unit": "months"})
+            w("map.json", json.dumps(spec))
+            self.assertEqual(check_retention.main([os.path.join(d, "map.json")]), 1)
+
+
+class SyncAgentRules(unittest.TestCase):
+    def test_sync_and_check(self):
+        with tempfile.TemporaryDirectory() as d:
+            src, dst = os.path.join(d, "CLAUDE.md"), os.path.join(d, "AGENTS.md")
+            with open(src, "w", encoding="utf-8") as fh:
+                fh.write("# 규칙\n- 하나\n")
+            self.assertEqual(sync_agent_rules.main(["--src", src, "--dst", dst, "--check"]), 1)
+            self.assertEqual(sync_agent_rules.main(["--src", src, "--dst", dst]), 0)
+            self.assertEqual(sync_agent_rules.main(["--src", src, "--dst", dst, "--check"]), 0)
+            with open(src, "a", encoding="utf-8") as fh:
+                fh.write("- 둘\n")
+            self.assertEqual(sync_agent_rules.main(["--src", src, "--dst", dst, "--check"]), 1)
 
 
 class StageGate(unittest.TestCase):

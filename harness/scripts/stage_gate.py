@@ -4,6 +4,7 @@
 쓰는 법
   python3 stage_gate.py docs/process/05-qa.md
   python3 stage_gate.py --section "배포 전" templates/deploy-checklist.md
+  python3 stage_gate.py docs/stages/02-design.md docs/stages/03-backend.md   (여러 개)
 
 - 프로젝트로 복사한 단계 문서(또는 점검 목록)에서 "- [ ]"는 남은 것, "- [x]"는 끝낸 것
 - 남은 것이 있으면 목록을 보여 주고 exit 1
@@ -31,19 +32,27 @@ def read_section(text, title):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("file")
+    ap.add_argument("files", nargs="+")
     ap.add_argument("--section", default="나가는 조건")
     args = ap.parse_args(argv)
-    with open(args.file, encoding="utf-8") as fh:
-        section = read_section(fh.read(), args.section)
+    worst = 0
+    for path in args.files:
+        worst = max(worst, check_file(path, args.section, many=len(args.files) > 1))
+    return worst
+
+
+def check_file(path, title, many=False):
+    with open(path, encoding="utf-8") as fh:
+        section = read_section(fh.read(), title)
     if section is None:
-        print(f"'{args.section}' 제목을 찾지 못했습니다: {args.file}")
+        print(f"'{title}' 제목을 찾지 못했습니다: {path}")
         return 2
     done = [l for l in section if re.match(r"^\s*- \[[xX]\]", l)]
     left = [l for l in section if re.match(r"^\s*- \[ \]", l)]
+    prefix = f"{path} " if many else ""
     for l in left:
-        print("남음 " + l.strip()[6:])
-    print(f"{args.section}: {len(done)}/{len(done) + len(left)} 끝남")
+        print(prefix + "남음 " + l.strip()[6:])
+    print(f"{prefix}{title}: {len(done)}/{len(done) + len(left)} 끝남")
     return 1 if left else 0
 
 

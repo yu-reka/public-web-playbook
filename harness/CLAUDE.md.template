@@ -1,6 +1,6 @@
 # 프로젝트 규칙 (AI 코딩 도구용)
 
-> 양식입니다. `<>`를 채워 저장소 맨 위에 `CLAUDE.md`로 둡니다. Codex 등 다른 도구는 같은 내용을 `AGENTS.md`로 복사합니다.
+> 양식입니다. `<>`를 채워 저장소 맨 위에 `CLAUDE.md`로 둡니다. 다른 AI 도구도 쓰면 `python3 harness/scripts/sync_agent_rules.py`로 `AGENTS.md`를 만들고(원본은 이 파일 하나만 고침), `git config core.hooksPath harness/git-hooks`로 커밋 전 검사를 켭니다.
 > 규칙은 짧게 유지하고, 사고가 나면 그날 한 줄을 더합니다(`templates/incident-rule.md`).
 > "절대 하지 말 것"을 쌓지 말고 **범위와 이유를 붙인 "이럴 때는 먼저 확인"** 으로 씁니다. 금지 문구가 쌓이면 AI 도구가 확인을 너무 자주 요청해 일이 멈춥니다. 이유가 사라진 규칙은 지웁니다.
 

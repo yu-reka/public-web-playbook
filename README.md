@@ -18,9 +18,11 @@
 | [examples/](examples/README.md) | 따라 해 보기: 가상 사이트로 1~9단계를 채운 예시 |
 | [docs/process/](docs/process/README.md) | 9단계 구축 프로세스. 단계마다 목적, 들어가는/나가는 조건, 산출물, 점검 목록, 자주 한 실수 |
 | [docs/process/standards.md](docs/process/standards.md) | 공공 기준 지도: 웹 접근성(KWCAG 2.2), 개인정보 보호법·처리방침, 안전성 확보조치, 보안약점 진단, 영향평가 등이 어느 단계에 붙는지와 출처 |
-| [templates/](templates/) | 문서 양식 10종: 정의서, 확인 질문, 일정·위험, QA·보안·배포 점검표, 인계서, 사고→규칙, 회고, PR |
+| [templates/](templates/) | 문서 양식 11종: 정의서, 확인 질문, 일정·위험, QA·보안·기능별·배포 점검표, 인계서, 사고→규칙, 회고, PR |
 | [skills/](skills/) | AI 도구용 스킬 7개 |
-| [harness/](harness/README.md) | 프로젝트 규칙 파일 양식, 위험 명령 차단 훅, 점검 스크립트 |
+| [harness/](harness/README.md) | 프로젝트 규칙 파일 양식, 위험 명령 차단 훅, Git 커밋 전 훅, 점검 스크립트 8개 |
+| [evals/](evals/README.md) | 스킬 호출 평가 14건 |
+| [CHANGELOG.md](CHANGELOG.md) | 버전별 변경 기록 |
 
 ## 9단계
 
@@ -62,7 +64,19 @@
 
   2026-12-21 시험: 스킬 7개 인식, 위험 명령 훅 차단 확인. 스킬 호출 평가 14건([evals/](evals/README.md))에서 sonnet·haiku 모두 14건 통과
 
-**다른 AI 도구**: 스킬 본문은 일반 Markdown입니다. `harness/CLAUDE.md.template`을 `AGENTS.md`로 복사해 같은 규칙을 줄 수 있습니다.
+**다른 AI 도구(Codex·Cursor·Copilot 등)**: 스킬 본문은 일반 Markdown이라 그대로 읽힙니다. 규칙과 차단은 이렇게 맞춥니다.
+
+```bash
+python3 harness/scripts/sync_agent_rules.py
+```
+
+`CLAUDE.md`를 여러 도구가 함께 읽는 `AGENTS.md`로 복사합니다. 원본은 `CLAUDE.md` 하나만 고치고, `--check`로 어긋났는지 검사합니다.
+
+```bash
+git config core.hooksPath harness/git-hooks
+```
+
+Claude Code 훅은 다른 도구에서는 돌지 않습니다. 이 Git 훅은 어떤 도구로 커밋하든 공개 전 검사를 돌리고 지우는 DB 변경을 알립니다.
 
 ## 시험
 

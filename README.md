@@ -6,7 +6,7 @@
 
 > 초안(0.1)입니다. 담당은 아직 정하지 않았습니다.
 >
-> **처음이라면 [왜 만들었나, 무엇이 좋은가, 어떻게 키울 것인가](docs/value-and-roadmap.md)부터 읽어 주세요.** 겪은 문제와 이 저장소가 주는 것, 한계, 고도화 계획(0.2·0.3·1.0)을 정리했습니다.
+> **처음이라면 [왜 만들었나, 무엇이 좋은가, 어떻게 키울 것인가](docs/value-and-roadmap.md)부터 읽어 주세요.** 겪은 문제와 이 저장소가 주는 것, 한계, 고도화 계획(0.2·0.3·1.0)을 정리했습니다. 규칙 하나하나의 출처는 [규칙과 그 이유](docs/rules-and-reasons.md)에 있습니다. 이 팀도 처음 해 보며 필요해서 만든 규칙입니다.
 
 ## 들어 있는 것
 
@@ -14,6 +14,7 @@
 | --- | --- |
 | [docs/lessons-learned/](docs/lessons-learned/kpt-draft.md) | 출발점이 된 프로젝트 회고(KPT) 초안 |
 | [docs/value-and-roadmap.md](docs/value-and-roadmap.md) | 왜 만들었나, 무엇이 좋은가, 한계, 고도화 계획 |
+| [docs/rules-and-reasons.md](docs/rules-and-reasons.md) | 규칙과 그 이유: 규칙 30개가 어떤 사고에서 나왔고 왜 그 모양인지, 버린 규칙, 첫날 켤 것 5가지 |
 | [examples/](examples/README.md) | 따라 해 보기: 가상 사이트로 1~9단계를 채운 예시 |
 | [docs/process/](docs/process/README.md) | 9단계 구축 프로세스. 단계마다 목적, 들어가는/나가는 조건, 산출물, 점검 목록, 자주 한 실수 |
 | [docs/process/standards.md](docs/process/standards.md) | 공공 기준 지도: 웹 접근성(KWCAG 2.2), 개인정보 보호법·처리방침, 안전성 확보조치, 보안약점 진단, 영향평가 등이 어느 단계에 붙는지와 출처 |

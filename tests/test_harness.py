@@ -92,6 +92,23 @@ class PublicSafety(unittest.TestCase):
         self.assertEqual(self.scan("메일 admin@example.com"), [])
         self.assertEqual(self.scan("password=<운영 비밀번호>"), [])
 
+    def test_commit_emails(self):
+        safe = "dev@users.noreply.github.com"
+        with tempfile.TemporaryDirectory() as d:
+            def git(*args, email=safe):
+                env = dict(os.environ, GIT_AUTHOR_NAME="dev", GIT_COMMITTER_NAME="dev",
+                           GIT_AUTHOR_EMAIL=email, GIT_COMMITTER_EMAIL=safe)
+                subprocess.run(["git", "-C", d, "-c", "commit.gpgsign=false", *args], check=True, capture_output=True, env=env)
+            git("init", "-q")
+            git("config", "user.email", safe)
+            git("commit", "-q", "--allow-empty", "-m", "ok")
+            self.assertEqual(check_public_safety.scan_commits(d), [])
+            git("commit", "-q", "--allow-empty", "-m", "bad", email="dev@corp.test")
+            kinds = [k for _, _, k in check_public_safety.scan_commits(d)]
+            self.assertEqual(kinds, ["작성자 메일이 noreply 아님"])
+            git("config", "user.email", "dev@corp.test")
+            self.assertEqual(check_public_safety.scan_commits(d)[0][0], "git 설정")
+
 
 class StageGate(unittest.TestCase):
     def test_counts(self):

@@ -9,6 +9,9 @@
 - 문서용 예시 주소(192.0.2.x, 198.51.100.x, 203.0.113.x, 127.0.0.1, 0.0.0.0, 10.x 등 사설 대역)와
   example.com 계열 이메일은 넘어간다.
 - 허용 목록 파일에는 한 줄에 하나씩 "파일 경로 일부" 또는 "파일:줄"을 적는다.
+- Git 저장소면 커밋 기록의 작성자·커미터 메일과, 다음 커밋에 쓰일 `git config user.email`도 본다.
+  GitHub noreply 주소와 example.com 계열만 통과(공개 저장소에 실명 메일이 커밋으로 남는 것을 막음).
+  허용 목록에 "commit:<해시 앞부분>"을 적으면 그 커밋은 넘어간다. 끄려면 --no-commits.
 - 찾은 것이 있으면 exit 1.
 """
 import argparse
@@ -31,6 +34,7 @@ PATTERNS = [
     ("IPv4 주소", re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")),
 ]
 SAFE_EMAIL = re.compile(r"@(example\.(com|org|net)|users\.noreply\.github\.com|localhost)$", re.I)
+SAFE_COMMIT_EMAIL = re.compile(r"(@users\.noreply\.github\.com|^noreply@github\.com|@example\.(com|org|net))$", re.I)
 SKIP_DIRS = {".git", "node_modules", "dist", "build", ".venv", "__pycache__"}
 TEXT_EXT = {".md", ".txt", ".py", ".js", ".mjs", ".ts", ".json", ".yml", ".yaml", ".toml", ".sh", ".html",
             ".css", ".java", ".xml", ".properties", ".conf", ".sql", ".env", ".ini", ".cfg", ""}
@@ -87,10 +91,37 @@ def scan_file(path):
     return found
 
 
+def git_out(path, *args):
+    try:
+        res = subprocess.run(["git", "-C", path, *args], capture_output=True, text=True)
+    except FileNotFoundError:
+        return None
+    return res.stdout if res.returncode == 0 else None
+
+
+def scan_commits(path):
+    """커밋 작성자·커미터 메일과 git 설정 메일을 본다. 값은 돌려주지 않는다."""
+    if os.path.isfile(path) or git_out(path, "rev-parse", "--is-inside-work-tree") is None:
+        return []
+    found = []
+    email = (git_out(path, "config", "user.email") or "").strip()
+    if email and not SAFE_COMMIT_EMAIL.search(email):
+        found.append(("git 설정", "user.email", "다음 커밋 작성자 메일이 noreply 아님"))
+    log = git_out(path, "log", "--all", "--format=%h%x00%ae%x00%ce")
+    for line in (log or "").splitlines():
+        h, author, committer = (line.split("\0") + ["", ""])[:3]
+        if not SAFE_COMMIT_EMAIL.search(author):
+            found.append(("commit", h, "작성자 메일이 noreply 아님"))
+        elif not SAFE_COMMIT_EMAIL.search(committer):
+            found.append(("commit", h, "커미터 메일이 noreply 아님"))
+    return found
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("paths", nargs="*", default=["."])
     ap.add_argument("--allow", default=".public-safety-allow", help="허용 목록 파일(기본: 현재 폴더의 .public-safety-allow)")
+    ap.add_argument("--no-commits", action="store_true", help="커밋 작성자 메일 검사를 건너뜀")
     args = ap.parse_args(argv)
     allow = []
     if args.allow and os.path.exists(args.allow):
@@ -103,9 +134,15 @@ def main(argv=None):
             if any(a == key or (":" not in a and a in path) for a in allow):
                 continue
             findings.append((path, no, kind))
+    if not args.no_commits:
+        for p in args.paths:
+            for where, ref, kind in scan_commits(p):
+                if where == "commit" and any(a.startswith("commit:") and ref.startswith(a[7:]) for a in allow):
+                    continue
+                findings.append((where, ref, kind))
     for path, no, kind in findings:
-        print(f"{path}:{no} {kind}")
-    print(f"검사 결과: {len(findings)}건" + (" — 값은 출력하지 않았습니다. 파일을 열어 확인하세요." if findings else " 통과"))
+        print(f"{path}:{no} {kind}" if path not in ("commit", "git 설정") else f"{path} {no} {kind}")
+    print(f"검사 결과: {len(findings)}건" + (" — 값은 출력하지 않았습니다. 파일·커밋을 직접 열어 확인하세요." if findings else " 통과"))
     return 1 if findings else 0
 
 

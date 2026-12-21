@@ -74,6 +74,14 @@ python3 -m unittest discover -s tests
 python3 harness/scripts/check_public_safety.py .
 ```
 
+공개 저장소는 **첫 커밋 전에** 작성자 메일을 GitHub noreply 주소로 정합니다. 검사는 커밋 기록과 이 설정까지 보고, 개인 메일이면 실패합니다(메일 값은 출력하지 않음).
+
+```bash
+git config user.email "<아이디>@users.noreply.github.com"
+```
+
+이미 개인 메일로 커밋했고 아직 push 전이라면, 설정을 바꾼 뒤 `git rebase --root --exec "git commit --amend --no-edit --reset-author"`로 작성자를 다시 씁니다. push한 뒤라면 이력 재작성이 필요하니 팀과 먼저 정합니다.
+
 ## 기여
 
 [CONTRIBUTING.md](CONTRIBUTING.md)를 봅니다. 실제 프로젝트에서 이 절차를 써 보고 "자주 한 실수"를 더해 주는 것이 가장 큰 기여입니다.

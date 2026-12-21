@@ -1,0 +1,14 @@
+{
+  "actors": {
+    "claude": {
+      "root": "~/work/my-site",
+      "allowed_paths": ["backend/", "qa/", "docs/"],
+      "protected_branches": ["main"]
+    },
+    "codex": {
+      "root": "~/work/my-site-front",
+      "allowed_paths": ["frontend/"],
+      "protected_branches": ["main"]
+    }
+  }
+}

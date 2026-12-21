@@ -1,0 +1,70 @@
+# public-web-playbook (가칭)
+
+공공·기관 웹사이트를 **기획부터 공개까지** 만드는 표준 절차와, AI 코딩 도구(Claude Code 등)가 그 절차를 따르게 하는 **스킬 + 하네스** 모음입니다.
+
+교육기관 소개 사이트 한 건(공개 사이트 + 관리자 화면, 약 3개월, AI 도구와 함께 개발)을 회고해서 만들었습니다. 실제로 겪은 실수와 그때 바꾼 규칙이 단계마다 들어 있습니다.
+
+> 초안(0.1)입니다. 저장소 이름, 라이선스, 담당은 아직 정하지 않았습니다.
+
+## 들어 있는 것
+
+| 폴더 | 내용 |
+| --- | --- |
+| [docs/lessons-learned/](docs/lessons-learned/kpt-draft.md) | 출발점이 된 프로젝트 회고(KPT) 초안 |
+| [docs/process/](docs/process/README.md) | 9단계 구축 프로세스. 단계마다 목적, 들어가는/나가는 조건, 산출물, 점검 목록, 자주 한 실수 |
+| [docs/process/standards.md](docs/process/standards.md) | 공공 기준 지도: 웹 접근성(KWCAG 2.2), 개인정보 보호법·처리방침, 안전성 확보조치, 보안약점 진단, 영향평가 등이 어느 단계에 붙는지와 출처 |
+| [templates/](templates/) | 문서 양식 10종: 정의서, 확인 질문, 일정·위험, QA·보안·배포 점검표, 인계서, 사고→규칙, 회고, PR |
+| [skills/](skills/) | AI 도구용 스킬 7개 |
+| [harness/](harness/README.md) | 프로젝트 규칙 파일 양식, 위험 명령 차단 훅, 점검 스크립트 |
+
+## 9단계
+
+기획 → 화면 설계 → 백엔드·DB → 개발 → QA → 보안 점검 → 배포 준비 → 인계 → 공개
+
+가장 중요한 교훈 세 가지:
+
+1. **기능 만드는 시간과 공개 준비 시간을 따로 잡는다.** 보안 점검과 서버 준비가 각각 한 달 넘게 걸렸다
+2. **검증은 합친 결과를 끝까지 본다.** 상태 코드가 아니라 화면 끝과 서버 로그, PR 단독이 아니라 main과 합친 상태
+3. **사고는 그날 규칙으로 바꾼다.** 자동으로 막을 수 있으면 하네스로
+
+## 스킬
+
+| 스킬 | 언제 |
+| --- | --- |
+| [public-web-process](skills/public-web-process/SKILL.md) | 지금 단계 판단, 넘어가도 되는지 확인 |
+| [kickoff-scope](skills/kickoff-scope/SKILL.md) | 착수: 정의서·확인 질문(기한·기본값)·일정·위험 |
+| [qa-gate](skills/qa-gate/SKILL.md) | 병합 전 QA: 합친 상태로 끝까지 |
+| [security-privacy-check](skills/security-privacy-check/SKILL.md) | 보안·개인정보·접근성을 기준 조항과 코드에 대조 |
+| [deploy-rehearsal](skills/deploy-rehearsal/SKILL.md) | 빈 서버 설치·재배포·되돌리기 리허설 |
+| [handover-docs](skills/handover-docs/SKILL.md) | 받는 사람 기준 인계 문서 |
+| [retro-kpt](skills/retro-kpt/SKILL.md) | KPT 회고, 사고→규칙 |
+
+## 쓰는 법
+
+**문서만 쓸 때**: `docs/process/`와 `templates/`를 프로젝트 문서 폴더로 복사해서 채웁니다.
+
+**Claude Code에서 쓸 때**
+
+- 스킬만: `skills/` 아래 폴더를 프로젝트의 `.claude/skills/`(또는 사용자 폴더 `~/.claude/skills/`)로 복사
+- 하네스: [harness/README.md](harness/README.md)의 설치 순서를 따름
+- 플러그인: 이 저장소는 플러그인 구조(`.claude-plugin/plugin.json`, `skills/`, `hooks/hooks.json`)를 함께 갖고 있습니다. 배포 방법(마켓플레이스 등록)은 아직 정하지 않았습니다
+
+**다른 AI 도구**: 스킬 본문은 일반 Markdown입니다. `harness/CLAUDE.md.template`을 `AGENTS.md`로 복사해 같은 규칙을 줄 수 있습니다.
+
+## 시험
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+```bash
+python3 harness/scripts/check_public_safety.py .
+```
+
+## 기여
+
+[CONTRIBUTING.md](CONTRIBUTING.md)를 봅니다. 실제 프로젝트에서 이 절차를 써 보고 "자주 한 실수"를 더해 주는 것이 가장 큰 기여입니다.
+
+## 라이선스
+
+미정. 정하기 전에는 사용·배포 조건이 없습니다.

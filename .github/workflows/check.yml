@@ -8,6 +8,11 @@ on:
 permissions:
   contents: read
 
+# 같은 PR에 새로 올리면 이전 검사를 취소(사용량 절약, 4단계 문서 참고)
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -20,5 +25,7 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: 공개 전 민감정보 검사
         run: python3 harness/scripts/check_public_safety.py .
+      - name: 문서 대조일 알림(실패로 막지 않음)
+        run: python3 harness/scripts/check_doc_freshness.py docs --warn
       - name: 스킬 머리말 검사
         run: python3 tests/check_skills.py

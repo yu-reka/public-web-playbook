@@ -11,6 +11,8 @@ sys.path.insert(0, os.path.join(ROOT, "harness", "hooks"))
 sys.path.insert(0, os.path.join(ROOT, "harness", "scripts"))
 
 import check_public_safety  # noqa: E402
+import check_doc_freshness  # noqa: E402
+import ci_budget  # noqa: E402
 import guard_dangerous_bash  # noqa: E402
 import guard_sensitive_writes  # noqa: E402
 import stage_gate  # noqa: E402
@@ -108,6 +110,28 @@ class PublicSafety(unittest.TestCase):
             self.assertEqual(kinds, ["작성자 메일이 noreply 아님"])
             git("config", "user.email", "dev@corp.test")
             self.assertEqual(check_public_safety.scan_commits(d)[0][0], "git 설정")
+
+
+class DocFreshness(unittest.TestCase):
+    def test_age(self):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "a.md"), "w", encoding="utf-8") as fh:
+                fh.write("# 문서\n\n> 마지막 대조일: 2026-12-21\n")
+            with open(os.path.join(d, "b.md"), "w", encoding="utf-8") as fh:
+                fh.write("# 대조일 없음\n")
+            self.assertEqual(check_doc_freshness.main([d, "--today", "2027-01-10"]), 0)
+            self.assertEqual(check_doc_freshness.main([d, "--today", "2027-06-01"]), 1)
+            self.assertEqual(check_doc_freshness.main([d, "--today", "2027-06-01", "--warn"]), 0)
+            self.assertEqual(check_doc_freshness.main([d, "--today", "2027-01-10", "--require"]), 1)
+
+
+class CiBudget(unittest.TestCase):
+    def test_estimate(self):
+        self.assertEqual(ci_budget.estimate(8, 2, 4), 8 * 2 * 4 * 22)
+        self.assertEqual(ci_budget.estimate(8, 2, 4, runner="macos"), 8 * 2 * 4 * 22 * 10)
+        self.assertLess(ci_budget.estimate(8, 2, 4, docs_share=0.5, docs_minutes=1), ci_budget.estimate(8, 2, 4))
+        self.assertEqual(ci_budget.main(["--prs-per-day", "2", "--minutes", "3"]), 0)
+        self.assertEqual(ci_budget.main(["--prs-per-day", "20", "--minutes", "8"]), 1)
 
 
 class StageGate(unittest.TestCase):

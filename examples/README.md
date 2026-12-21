@@ -1,6 +1,6 @@
-# 따라 해 보기: 기획 단계
+# 따라 해 보기
 
-이 플레이북을 처음 쓰는 팀이 "어떤 느낌인지" 볼 수 있게, **가상의 사이트** 하나로 1단계(기획)를 채워 본 예시입니다. 등장하는 기관·사람·숫자는 모두 지어낸 것입니다.
+이 플레이북을 처음 쓰는 팀이 "어떤 느낌인지" 볼 수 있게, **가상의 사이트** 하나로 1단계(기획)부터 9단계(공개)까지 채워 본 예시입니다. 1단계는 자세히, 2~9단계는 단계마다 핵심 산출물 하나씩 보여 줍니다. 등장하는 기관·사람·숫자는 모두 지어낸 것입니다.
 
 ## 상황
 
@@ -46,3 +46,18 @@ python3 harness/scripts/stage_gate.py examples/youth-center/01-planning/stage-ga
 - 요청 한 줄이 "만들지 않을 것" 목록까지 가는 과정
 - 질문마다 붙은 **기본값**: 답이 늦어도 일이 멈추지 않음
 - 일정의 **공개 준비 37%**: 보안·서버·인계를 기능 개발과 따로 잡음
+
+## 2~9단계
+
+같은 가상 사이트로 이어집니다. 1단계의 확인 질문·기본값이 뒤 단계에서 어떻게 쓰이는지 따라가 보세요.
+
+| 단계 | 예시 | 볼 것 |
+| --- | --- | --- |
+| 2. 화면 설계 | [design-notes.md](youth-center/02-design/design-notes.md) | 방문자 질문이 그대로 메뉴 구조가 됨, 문서 불일치를 같은 날 정리 |
+| 3. 백엔드·DB | [data-and-privacy.md](youth-center/03-backend/data-and-privacy.md) | 개인정보 항목표가 처리방침의 뼈대, 회원가입을 안 만든 효과 |
+| 4. 개발 | [work-rules.md](youth-center/04-development/work-rules.md) | 작업 구역 설정, 칸 하나를 한 묶음으로, 자동 검사 비용 계산 |
+| 5. QA | [qa-record.md](youth-center/05-qa/qa-record.md) | 상태 코드 200인데 끊긴 화면을 끝 태그로 잡음 |
+| 6. 보안 점검 | [security-check.md](youth-center/06-security/security-check.md) | 코드 대조로 찾은 실제 문제 2건, 전체 수가 늘어나는 기록 |
+| 7. 배포 준비 | [rehearsal-log.md](youth-center/07-deploy/rehearsal-log.md) | 재배포 실패를 공개 전에, 덮으면 안 되는 경로 |
+| 8. 인계 | [handover-excerpt.md](youth-center/08-handover/handover-excerpt.md) | "해 주셔야 할 일" 표, 따라 하기 시험 |
+| 9. 공개 | [launch-check.md](youth-center/09-launch/launch-check.md) | 첫 주 기록, 단계 회고가 1단계 문서로 돌아감 |

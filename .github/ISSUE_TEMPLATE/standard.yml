@@ -1,0 +1,24 @@
+name: 공공 기준 개정·정정
+description: docs/process/standards.md 의 법·고시·지침이 바뀌었거나 틀린 곳
+title: "[기준] "
+labels: ["standards"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: 기준 이름
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: 바뀐 내용
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 원문 출처 링크와 확인일
+      description: 원문을 직접 본 경우만. 보도·해설이면 그렇다고 적어 주세요
+    validations:
+      required: true

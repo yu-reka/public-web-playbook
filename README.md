@@ -48,7 +48,13 @@
 
 - 스킬만: `skills/` 아래 폴더를 프로젝트의 `.claude/skills/`(또는 사용자 폴더 `~/.claude/skills/`)로 복사
 - 하네스: [harness/README.md](harness/README.md)의 설치 순서를 따름
-- 플러그인: 이 저장소는 플러그인 구조(`.claude-plugin/plugin.json`, `skills/`, `hooks/hooks.json`)를 함께 갖고 있습니다. 배포 방법(마켓플레이스 등록)은 아직 정하지 않았습니다
+- 플러그인(스킬 7개 + 위험 명령 차단 훅을 한 번에): Claude Code에서
+
+  ```text
+  /plugin install public-web-playbook --marketplace yu-reka/public-web-playbook
+  ```
+
+  내려받지 않고 시험만 하려면 `claude --plugin-dir <이 저장소 폴더>`
 
 **다른 AI 도구**: 스킬 본문은 일반 Markdown입니다. `harness/CLAUDE.md.template`을 `AGENTS.md`로 복사해 같은 규칙을 줄 수 있습니다.
 

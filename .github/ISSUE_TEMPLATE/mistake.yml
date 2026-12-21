@@ -1,0 +1,26 @@
+name: 자주 한 실수 더하기
+description: 실제 프로젝트에서 겪은 실수와 그때 바꾼 규칙을 단계 문서에 더합니다
+title: "[실수] "
+labels: ["process"]
+body:
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 단계
+      options: ["1. 기획", "2. 화면 설계", "3. 백엔드·DB", "4. 개발", "5. QA", "6. 보안 점검", "7. 배포 준비", "8. 인계", "9. 공개", "하네스·스킬"]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 무슨 일이 있었나
+      description: 사람 이름·기관 이름·서버 정보 없이 일반화해서 적어 주세요
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: 바뀐 규칙
+      description: 다음부터 이렇게 한다 (확인할 수 있는 문장으로)
+    validations:
+      required: true

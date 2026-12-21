@@ -1,0 +1,11 @@
+{
+  "name": "public-web-playbook",
+  "owner": { "name": "public-web-playbook contributors" },
+  "plugins": [
+    {
+      "name": "public-web-playbook",
+      "source": "./",
+      "description": "공공 웹사이트 구축 프로세스를 따르게 하는 스킬과 하네스(위험 명령 차단 훅)"
+    }
+  ]
+}

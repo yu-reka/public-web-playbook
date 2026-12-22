@@ -4,7 +4,7 @@
 
 교육기관 소개 사이트 한 건(공개 사이트 + 관리자 화면, 약 3개월, AI 도구와 함께 개발)을 회고해서 만들었습니다. 실제로 겪은 실수와 그때 바꾼 규칙이 단계마다 들어 있습니다.
 
-> 현재 0.2.0입니다([변경 기록](CHANGELOG.md)). 담당은 아직 정하지 않았습니다.
+> 현재 0.3.0입니다([변경 기록](CHANGELOG.md)). 담당은 아직 정하지 않았습니다.
 
 ## 어디서부터 읽나
 
@@ -12,7 +12,7 @@
 | --- | --- |
 | 처음 보는 분 | [왜 만들었나·무엇이 좋은가·한계](docs/value-and-roadmap.md) → [9단계 한눈에](docs/process/README.md) → [가상 사이트로 따라 해 보기](examples/README.md) |
 | 사업 담당·기획·PM | [9단계 문서](docs/process/README.md) → [공공 기준 지도](docs/process/standards.md) → [문서 양식](templates/) |
-| 개발자·AI 도구 사용자 | 아래 [쓰는 법](#쓰는-법) → [하네스 설치](harness/README.md) → [스킬](#스킬) |
+| 개발자·AI 도구 사용자 | 아래 [쓰는 법](#쓰는-법) → [하네스 설치](harness/README.md) → [스킬과 에이전트 고르는 법](docs/skill-routing.md) |
 | 규칙이 왜 이런지 궁금한 분 | [규칙과 그 이유](docs/rules-and-reasons.md): 규칙 30개가 어떤 사고에서 나왔는지, 버린 규칙, 첫날 켤 것 5가지 |
 
 이 팀도 처음 해 보며 필요해서 만든 규칙입니다. 정답이 아니라 출발점으로 써 주세요.
@@ -38,6 +38,7 @@
 | [templates/](templates/) | 문서 양식 11종: 정의서, 확인 질문, 일정·위험, QA·보안·기능별·배포 점검표, 인계서, 사고→규칙, 회고, PR |
 | [examples/](examples/README.md) | 따라 해 보기: 가상 사이트로 1~9단계를 채운 예시 |
 | [skills/](skills/) | AI 도구용 스킬 7개 |
+| [docs/skill-routing.md](docs/skill-routing.md) | 스킬과 에이전트 고르는 법: 단계·문서별로 쓸 스킬, 화면 스킬이 겹칠 때, 에이전트 나누기, 사고량·세션 관리 |
 | [harness/](harness/README.md) | 프로젝트 규칙 파일 양식, 위험 명령 차단 훅, Git 커밋 전 훅, 점검 스크립트 8개 |
 | [evals/](evals/README.md) | 스킬 호출 평가 14건 |
 | [docs/value-and-roadmap.md](docs/value-and-roadmap.md) | 왜 만들었나, 무엇이 좋은가, 한계, 고도화 계획 |

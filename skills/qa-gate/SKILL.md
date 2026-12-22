@@ -1,6 +1,6 @@
 ---
 name: qa-gate
-description: PR을 병합하기 전에 main과 합친 상태로 화면을 끝까지(상태 코드, </html> 끝 태그, 빈 결과, 서버 로그) 확인하고 통과/보류를 판정한다. QA 요청을 받았을 때, 병합 직전, 병합 뒤 main을 다시 확인할 때 쓴다.
+description: PR을 병합하기 전에 main과 합친 상태로 화면을 끝까지(상태 코드, </html> 끝 태그, 빈 결과, 서버 로그) 확인하고 통과/보류를 판정한다. QA 요청을 받았을 때, 병합 직전, 병합 뒤 main을 다시 확인할 때 쓴다. 보안·개인정보 조항 대조에는 security-privacy-check, 서버 설치·재배포 시험에는 deploy-rehearsal을 쓴다.
 ---
 
 # 병합 전 QA

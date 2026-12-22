@@ -1,6 +1,6 @@
 ---
 name: retro-kpt
-description: 프로젝트나 단계가 끝났을 때 KPT(Keep/Problem/Try) 회고 초안을 사실 기반으로 만들고, 사고를 규칙으로 바꾸며, 채택한 Try를 프로세스 문서·스킬·하네스 반영 할 일로 바꾼다. 회고 준비, Lessons Learned 작성, 사고 기록 때 쓴다.
+description: 프로젝트나 단계가 끝났을 때 KPT(Keep/Problem/Try) 회고 초안을 사실 기반으로 만들고, 사고를 규칙으로 바꾸며, 채택한 Try를 프로세스 문서·스킬·하네스 반영 할 일로 바꾼다. 회고 준비, Lessons Learned 작성, 사고 기록 때 쓴다. 지금 단계 판단에는 public-web-process, 운영처에 넘길 인계 문서에는 handover-docs, 정기 현황 보고에는 범용 현황 보고 스킬을 쓴다.
 ---
 
 # KPT 회고와 사고→규칙

@@ -1,6 +1,6 @@
 ---
 name: public-web-process
-description: 공공·기관 웹사이트(공개 사이트 + 관리자 화면) 프로젝트에서 지금 어느 단계인지 판단하고, 그 단계의 들어가는/나가는 조건과 다음 할 일을 안내한다. 기획부터 공개까지 9단계 중 어디서 무엇을 해야 할지 모를 때, 단계를 넘어가도 되는지 확인할 때 쓴다.
+description: 공공·기관 웹사이트(공개 사이트 + 관리자 화면) 프로젝트에서 지금 어느 단계인지 판단하고, 그 단계의 들어가는/나가는 조건과 다음 할 일을 안내한다. 기획부터 공개까지 9단계 중 어디서 무엇을 해야 할지 모를 때, 단계를 넘어가도 되는지 확인할 때 쓴다. 한 단계 안의 실제 작업(정의서 작성, QA 판정, 보안 대조, 배포 리허설, 인계 문서, 회고)에는 그 단계 스킬을 쓴다.
 ---
 
 # 공공 웹사이트 구축 프로세스 길잡이
@@ -12,14 +12,14 @@ description: 공공·기관 웹사이트(공개 사이트 + 관리자 화면) �
 | # | 단계 | 단계 문서 | 이어 쓸 스킬 |
 | --- | --- | --- | --- |
 | 1 | 기획 | `docs/process/01-planning.md` | `kickoff-scope` |
-| 2 | 화면 설계 | `docs/process/02-design.md` | (범용 디자인·접근성 스킬) |
-| 3 | 백엔드·DB | `docs/process/03-backend.md` | (범용 DB·API 설계 스킬) |
-| 4 | 개발 | `docs/process/04-development.md` | (범용 구현 스킬) |
+| 2 | 화면 설계 | `docs/process/02-design.md` | 범용 화면 설계 스킬. 겹칠 때 고르는 법은 `docs/skill-routing.md` |
+| 3 | 백엔드·DB | `docs/process/03-backend.md` | 범용 DB·API 설계 스킬 |
+| 4 | 개발 | `docs/process/04-development.md` | 범용 단계별 구현 스킬 |
 | 5 | QA | `docs/process/05-qa.md` | `qa-gate` |
 | 6 | 보안 점검 | `docs/process/06-security.md` | `security-privacy-check` |
 | 7 | 배포 준비 | `docs/process/07-deploy.md` | `deploy-rehearsal` |
 | 8 | 인계 | `docs/process/08-handover.md` | `handover-docs` |
-| 9 | 공개 | `docs/process/09-launch.md` | — |
+| 9 | 공개 | `docs/process/09-launch.md` | 변경 기록·출시 노트 스킬 |
 | 매 단계 끝 | 회고 | `templates/kpt-retro.md` | `retro-kpt` |
 
 ## 순서
@@ -29,6 +29,7 @@ description: 공공·기관 웹사이트(공개 사이트 + 관리자 화면) �
 3. **나가는 조건**을 확인한다. 프로젝트에 복사된 단계 문서가 있으면 `python3 harness/scripts/stage_gate.py <파일>`로 센다
 4. 남은 조건마다 다음 할 일 하나와 담당(사람/AI)을 제안한다
 5. 공공 기준이 걸린 조건은 `docs/process/standards.md`의 해당 줄을 함께 보여 준다
+6. 다음 할 일마다 쓸 스킬을 하나만 고른다. 이 플레이북 스킬이 있으면 그것, 없으면 `docs/skill-routing.md`의 단계별 표를 따른다
 
 ## 판단 규칙
 

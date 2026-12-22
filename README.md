@@ -4,25 +4,18 @@
 
 교육기관 소개 사이트 한 건(공개 사이트 + 관리자 화면, 약 3개월, AI 도구와 함께 개발)을 회고해서 만들었습니다. 실제로 겪은 실수와 그때 바꾼 규칙이 단계마다 들어 있습니다.
 
-> 초안(0.1)입니다. 담당은 아직 정하지 않았습니다.
->
-> **처음이라면 [왜 만들었나, 무엇이 좋은가, 어떻게 키울 것인가](docs/value-and-roadmap.md)부터 읽어 주세요.** 겪은 문제와 이 저장소가 주는 것, 한계, 고도화 계획(0.2·0.3·1.0)을 정리했습니다. 규칙 하나하나의 출처는 [규칙과 그 이유](docs/rules-and-reasons.md)에 있습니다. 이 팀도 처음 해 보며 필요해서 만든 규칙입니다.
+> 현재 0.2.0입니다([변경 기록](CHANGELOG.md)). 담당은 아직 정하지 않았습니다.
 
-## 들어 있는 것
+## 어디서부터 읽나
 
-| 폴더 | 내용 |
+| 이런 분이라면 | 이 순서로 |
 | --- | --- |
-| [docs/lessons-learned/](docs/lessons-learned/kpt-draft.md) | 출발점이 된 프로젝트 회고(KPT) 초안 |
-| [docs/value-and-roadmap.md](docs/value-and-roadmap.md) | 왜 만들었나, 무엇이 좋은가, 한계, 고도화 계획 |
-| [docs/rules-and-reasons.md](docs/rules-and-reasons.md) | 규칙과 그 이유: 규칙 30개가 어떤 사고에서 나왔고 왜 그 모양인지, 버린 규칙, 첫날 켤 것 5가지 |
-| [examples/](examples/README.md) | 따라 해 보기: 가상 사이트로 1~9단계를 채운 예시 |
-| [docs/process/](docs/process/README.md) | 9단계 구축 프로세스. 단계마다 목적, 들어가는/나가는 조건, 산출물, 점검 목록, 자주 한 실수 |
-| [docs/process/standards.md](docs/process/standards.md) | 공공 기준 지도: 웹 접근성(KWCAG 2.2), 개인정보 보호법·처리방침, 안전성 확보조치, 보안약점 진단, 영향평가 등이 어느 단계에 붙는지와 출처 |
-| [templates/](templates/) | 문서 양식 11종: 정의서, 확인 질문, 일정·위험, QA·보안·기능별·배포 점검표, 인계서, 사고→규칙, 회고, PR |
-| [skills/](skills/) | AI 도구용 스킬 7개 |
-| [harness/](harness/README.md) | 프로젝트 규칙 파일 양식, 위험 명령 차단 훅, Git 커밋 전 훅, 점검 스크립트 8개 |
-| [evals/](evals/README.md) | 스킬 호출 평가 14건 |
-| [CHANGELOG.md](CHANGELOG.md) | 버전별 변경 기록 |
+| 처음 보는 분 | [왜 만들었나·무엇이 좋은가·한계](docs/value-and-roadmap.md) → [9단계 한눈에](docs/process/README.md) → [가상 사이트로 따라 해 보기](examples/README.md) |
+| 사업 담당·기획·PM | [9단계 문서](docs/process/README.md) → [공공 기준 지도](docs/process/standards.md) → [문서 양식](templates/) |
+| 개발자·AI 도구 사용자 | 아래 [쓰는 법](#쓰는-법) → [하네스 설치](harness/README.md) → [스킬](#스킬) |
+| 규칙이 왜 이런지 궁금한 분 | [규칙과 그 이유](docs/rules-and-reasons.md): 규칙 30개가 어떤 사고에서 나왔는지, 버린 규칙, 첫날 켤 것 5가지 |
+
+이 팀도 처음 해 보며 필요해서 만든 규칙입니다. 정답이 아니라 출발점으로 써 주세요.
 
 ## 9단계
 
@@ -33,6 +26,24 @@
 1. **기능 만드는 시간과 공개 준비 시간을 따로 잡는다.** 보안 점검과 서버 준비가 각각 한 달 넘게 걸렸다
 2. **검증은 합친 결과를 끝까지 본다.** 상태 코드가 아니라 화면 끝과 서버 로그, PR 단독이 아니라 main과 합친 상태
 3. **사고는 그날 규칙으로 바꾼다.** 자동으로 막을 수 있으면 하네스로
+
+## 들어 있는 것
+
+읽는 순서대로 놓았습니다.
+
+| 폴더 | 내용 |
+| --- | --- |
+| [docs/process/](docs/process/README.md) | 9단계 구축 프로세스. 단계마다 목적, 들어가는/나가는 조건, 산출물, 점검 목록, 자주 한 실수 |
+| [docs/process/standards.md](docs/process/standards.md) | 공공 기준 지도: 웹 접근성(KWCAG 2.2), 개인정보 보호법·처리방침, 안전성 확보조치, 보안약점 진단, 영향평가 등이 어느 단계에 붙는지와 출처 |
+| [templates/](templates/) | 문서 양식 11종: 정의서, 확인 질문, 일정·위험, QA·보안·기능별·배포 점검표, 인계서, 사고→규칙, 회고, PR |
+| [examples/](examples/README.md) | 따라 해 보기: 가상 사이트로 1~9단계를 채운 예시 |
+| [skills/](skills/) | AI 도구용 스킬 7개 |
+| [harness/](harness/README.md) | 프로젝트 규칙 파일 양식, 위험 명령 차단 훅, Git 커밋 전 훅, 점검 스크립트 8개 |
+| [evals/](evals/README.md) | 스킬 호출 평가 14건 |
+| [docs/value-and-roadmap.md](docs/value-and-roadmap.md) | 왜 만들었나, 무엇이 좋은가, 한계, 고도화 계획 |
+| [docs/rules-and-reasons.md](docs/rules-and-reasons.md) | 규칙과 그 이유 |
+| [docs/lessons-learned/](docs/lessons-learned/kpt-draft.md) | 출발점이 된 프로젝트 회고(KPT) 초안 |
+| [CHANGELOG.md](CHANGELOG.md) | 버전별 변경 기록 |
 
 ## 스킬
 
@@ -48,23 +59,33 @@
 
 ## 쓰는 법
 
-**문서만 쓸 때**: `docs/process/`와 `templates/`를 프로젝트 문서 폴더로 복사해서 채웁니다.
+### 문서만 쓸 때
 
-**Claude Code에서 쓸 때**
+`docs/process/`와 `templates/`를 프로젝트 문서 폴더로 복사해서 채웁니다.
+
+### Claude Code에서 쓸 때
+
+플러그인으로 한 번에 넣는 방법(스킬 7개 + 위험 명령 차단 훅)과, 필요한 것만 골라 복사하는 방법이 있습니다.
+
+플러그인: Claude Code에서 아래 두 줄을 차례로 실행합니다.
+
+```text
+/plugin marketplace add yu-reka/public-web-playbook
+/plugin install public-web-playbook@public-web-playbook
+```
+
+내려받지 않고 시험만 하려면 `claude --plugin-dir <이 저장소 폴더>`로 실행합니다.
+
+골라 쓰기:
 
 - 스킬만: `skills/` 아래 폴더를 프로젝트의 `.claude/skills/`(또는 사용자 폴더 `~/.claude/skills/`)로 복사
 - 하네스: [harness/README.md](harness/README.md)의 설치 순서를 따름
-- 플러그인(스킬 7개 + 위험 명령 차단 훅을 한 번에): Claude Code에서
 
-  ```text
-  /plugin install public-web-playbook --marketplace yu-reka/public-web-playbook
-  ```
+2026-12-21 시험에서 스킬 7개 인식과 위험 명령 차단을 확인했고, 스킬 호출 평가 14건([evals/](evals/README.md))은 sonnet·haiku 모두 통과했습니다.
 
-  내려받지 않고 시험만 하려면 `claude --plugin-dir <이 저장소 폴더>`
+### 다른 AI 도구(Codex·Cursor·Copilot 등)에서 쓸 때
 
-  2026-12-21 시험: 스킬 7개 인식, 위험 명령 훅 차단 확인. 스킬 호출 평가 14건([evals/](evals/README.md))에서 sonnet·haiku 모두 14건 통과
-
-**다른 AI 도구(Codex·Cursor·Copilot 등)**: 스킬 본문은 일반 Markdown이라 그대로 읽힙니다. 규칙과 차단은 이렇게 맞춥니다.
+스킬 본문은 일반 Markdown이라 그대로 읽힙니다. 규칙과 차단은 두 명령으로 맞춥니다.
 
 ```bash
 python3 harness/scripts/sync_agent_rules.py
@@ -76,7 +97,7 @@ python3 harness/scripts/sync_agent_rules.py
 git config core.hooksPath harness/git-hooks
 ```
 
-Claude Code 훅은 다른 도구에서는 돌지 않습니다. 이 Git 훅은 어떤 도구로 커밋하든 공개 전 검사를 돌리고 지우는 DB 변경을 알립니다.
+Claude Code 훅은 다른 도구에서는 돌지 않습니다. 이 Git 훅은 어떤 도구로 커밋하든 공개 전 검사를 돌리고, 데이터를 지우는 DB 변경을 알립니다.
 
 ## 시험
 
@@ -88,7 +109,9 @@ python3 -m unittest discover -s tests
 python3 harness/scripts/check_public_safety.py .
 ```
 
-공개 저장소는 **첫 커밋 전에** 작성자 메일을 GitHub noreply 주소로 정합니다. 검사는 커밋 기록과 이 설정까지 보고, 개인 메일이면 실패합니다(메일 값은 출력하지 않음).
+### 공개 저장소로 올릴 때
+
+**첫 커밋 전에** 작성자 메일을 GitHub noreply 주소로 정합니다. 공개 전 검사는 커밋 기록과 이 설정까지 보고, 개인 메일이면 실패합니다(메일 값은 출력하지 않음).
 
 ```bash
 git config user.email "<아이디>@users.noreply.github.com"

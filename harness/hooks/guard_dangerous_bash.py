@@ -17,6 +17,7 @@ python 코드 안의 삭제는 보지 못한다. 권한 자체를 줄이는 일�
 import json
 import os
 import re
+import signal
 import sys
 
 try:
@@ -33,6 +34,7 @@ SQL_DELETE = re.compile(
     r"\b(DROP\s+(TABLE|DATABASE|SCHEMA|COLUMN)\b|TRUNCATE\s+[\w\"`\[.])|\bDELETE\s+FROM\s+[\w.\"`]+\s*(;|$)", re.I)
 FETCH = re.compile(r"[$<]\(\s*(curl|wget)\b")
 MAX_DEPTH = 5
+LIMIT = 3  # 초. 훅 설정의 timeout(5초)을 넘기면 막지 못하므로 그 전에 스스로 멈춘다
 
 
 # ---------- 셸 문장을 명령으로 나누기 ----------
@@ -151,6 +153,16 @@ class Command:
         self.stdin = []  # <<EOF 본문과 <<< "글": (글, 따옴표로 감쌌나)
 
 
+PLAIN = re.compile(r"[^\s\\'\"$<>`#;()&|]+")  # 셸에서 특별한 뜻이 없는 글자들
+
+
+def add(word, piece):
+    """만들고 있는 낱말에 조각을 더한다. 글자열을 이어 붙이면 긴 낱말에서 제곱으로 느려져 목록에 모은다."""
+    word = [] if word is None else word
+    word.append(piece)
+    return word
+
+
 def split_commands(text):
     """(명령 목록, 안에서 실행되는 명령 글 목록)"""
     commands, inner, docs = [Command()], [], Heredocs(text)
@@ -159,6 +171,7 @@ def split_commands(text):
     def end_word():
         nonlocal word, target
         if word is not None:
+            word = "".join(word)
             if target is None:
                 commands[-1].words.append(word)
             elif target == "<<<":
@@ -180,29 +193,29 @@ def split_commands(text):
         c = text[i]
         if c == "\\":
             if text[i + 1:i + 2] != "\n":  # 줄 끝의 \ 는 다음 줄로 이어 쓴 것
-                word = (word or "") + text[i + 1:i + 2]
+                word = add(word, text[i + 1:i + 2])
             i += 2
         elif c == "'":
             end = text.find("'", i + 1)
             end = n if end < 0 else end
-            word = (word or "") + text[i + 1:end]
+            word = add(word, text[i + 1:end])
             i = end + 1
         elif c == '"':
             end = close_quote(text, i + 1)
             body = text[i + 1:end]
             inner += substitutions(body)
-            word = (word or "") + re.sub(r'\\(["\\$`])', r"\1", body.replace("\\\n", ""))
+            word = add(word, re.sub(r'\\(["\\$`])', r"\1", body.replace("\\\n", "")))
             i = end + 1
         elif text.startswith(("$(", "<(", ">("), i):
             end = close_paren(text, i + 2)
             inner.append(text[i + 2:end])
-            word = (word or "") + text[i:end + 1]
+            word = add(word, text[i:end + 1])
             i = end + 1
         elif c == "`":
             end = text.find("`", i + 1)
             end = n if end < 0 else end
             inner.append(text[i + 1:end])
-            word = (word or "") + text[i:end + 1]
+            word = add(word, text[i:end + 1])
             i = end + 1
         elif c in " \t\r":
             end_word()
@@ -228,7 +241,7 @@ def split_commands(text):
             end_command(piped=not double)
             i += 2 if text[i + 1:i + 2] in ("|", "&") else 1
         elif c in "<>":
-            if word is not None and word.isdigit():
+            if word is not None and "".join(word).isdigit():
                 word = None  # 2> 의 2
             end_word()
             target = re.match(r"<<<|<<|<>|<&|>>|>&|>\||<|>", text[i:i + 3]).group(0)
@@ -237,8 +250,9 @@ def split_commands(text):
             else:
                 i += len(target)
         else:
-            word = (word or "") + c
-            i += 1
+            m = PLAIN.match(text, i)
+            word = add(word, m.group(0) if m else c)
+            i = m.end() if m else i + 1
     end_command()
     for cmd in commands:
         for body, quoted in cmd.stdin:
@@ -633,6 +647,14 @@ def check(text, depth=0):
     return None
 
 
+class TooSlow(Exception):
+    """LIMIT 안에 판단하지 못함."""
+
+
+def stop(*_):
+    raise TooSlow
+
+
 def main():
     try:
         payload = json.loads(sys.stdin.read() or "{}")
@@ -641,10 +663,17 @@ def main():
     if payload.get("tool_name") != "Bash":
         return 0
     cmd = str(payload.get("tool_input", {}).get("command", ""))
+    timer = hasattr(signal, "setitimer")  # Windows 에는 없음
     try:
+        if timer:
+            signal.signal(signal.SIGALRM, stop)
+            signal.setitimer(signal.ITIMER_REAL, LIMIT)
         reason = check(cmd) if cmd.strip() else None
-    except (RecursionError, ValueError, IndexError):  # 확인하지 못한 것을 통과로 치지 않는다
-        reason = "명령을 해석하지 못함: 짧게 나눠서 실행"
+    except (TooSlow, RecursionError, ValueError, IndexError):  # 확인하지 못한 것을 통과로 치지 않는다
+        reason = "명령이 너무 길거나 복잡해 확인하지 못함: 짧게 나눠서 실행"
+    finally:
+        if timer:
+            signal.setitimer(signal.ITIMER_REAL, 0)
     if reason:
         sys.stderr.write(f"[guard] 차단: {reason}\n[guard] 사람에게 확인받고 직접 실행하세요. 다른 방법으로 우회하지 마세요.\n")
         return 2

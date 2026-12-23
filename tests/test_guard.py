@@ -1,10 +1,14 @@
 """위험 명령·민감 파일 차단 훅 시험. 명령은 글자로만 넘기고 실제로 실행하지 않는다."""
+import contextlib
+import io
 import json
 import os
+import signal
 import subprocess
 import sys
 import time
 import unittest
+import unittest.mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "harness", "hooks"))
@@ -223,11 +227,23 @@ class DangerousBash(unittest.TestCase):
 
     def test_long_input_is_fast(self):
         """훅은 제한 시간(5초)을 넘기면 막지 못한다."""
-        for cmd in ("<<A " * 20000 + "\na", "cat <<A\n" * 5000, "ssh x " * 2000, "docker exec " * 2000, "(" * 20000, "a" * 500000):
+        for cmd in ("<<A " * 20000 + "\na", "cat <<A\n" * 5000, "ssh x " * 2000, "docker exec " * 2000, "(" * 20000,
+                    "a" * 500000, "a$" * 100000, "'a'" * 100000):
             with self.subTest(cmd=cmd[:12]):
                 started = time.monotonic()
                 guard_dangerous_bash.check(cmd)
                 self.assertLess(time.monotonic() - started, 3)
+
+    @unittest.skipUnless(hasattr(signal, "setitimer"), "Windows 에는 타이머가 없음")
+    def test_too_slow_is_blocked(self):
+        """시간 안에 판단하지 못하면 통과가 아니라 차단."""
+        payload = json.dumps({"tool_name": "Bash", "tool_input": {"command": "ssh " + "bash " * 30000}})
+        started = time.monotonic()
+        with unittest.mock.patch.object(guard_dangerous_bash, "LIMIT", 0.2), \
+                unittest.mock.patch("sys.stdin", io.StringIO(payload)), contextlib.redirect_stderr(io.StringIO()) as err:
+            self.assertEqual(guard_dangerous_bash.main(), 2)
+        self.assertIn("확인하지 못함", err.getvalue())
+        self.assertLess(time.monotonic() - started, 2)
 
     def test_nested_commands(self):
         self.assertIsNone(guard_dangerous_bash.check("echo $(echo $(echo $(date)))"))

@@ -1,9 +1,11 @@
 name: standards-review
 
-# 분기마다 공공 기준 지도의 확인일을 보고, 90일 넘었으면 재확인 이슈를 엽니다(이미 열려 있으면 그대로 둠).
+# 매달 2일에 공공 기준 지도의 확인일을 보고, 60일 넘었으면 재확인 이슈를 엽니다(이미 열려 있으면 그대로 둠).
+# 매달 보고 60일을 기준으로 잡아야 늦어도 석 달 안에 이슈가 열립니다(분기마다 90일로 보면 반년까지 밀림).
+# 공개 저장소에 60일 동안 활동이 없으면 GitHub가 예약 실행을 꺼 둡니다. 꺼졌으면 Actions 화면에서 다시 켭니다.
 on:
   schedule:
-    - cron: "0 0 2 1,4,7,10 *"
+    - cron: "0 0 2 * *"
   workflow_dispatch:
 
 permissions:
@@ -22,19 +24,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if python3 harness/scripts/check_doc_freshness.py docs/process/standards.md --days 90 > result.txt; then
+          if python3 harness/scripts/check_doc_freshness.py docs/process/standards.md --days 60 --require > result.txt; then
             cat result.txt
             exit 0
           fi
           cat result.txt
-          title="공공 기준 지도 분기 재확인"
+          title="공공 기준 지도 재확인"
           open=$(gh issue list --state open --search "$title in:title" --json number --jq 'length')
           if [ "$open" != "0" ]; then
             echo "이미 열린 재확인 이슈가 있습니다."
             exit 0
           fi
           {
-            echo "공공 기준 지도(docs/process/standards.md)의 확인일이 90일을 넘었습니다."
+            echo "공공 기준 지도(docs/process/standards.md)의 확인일이 60일을 넘었거나 읽을 수 없습니다."
             echo
             echo '```'
             cat result.txt

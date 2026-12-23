@@ -12,13 +12,15 @@
 2. PR 전에 시험과 민감정보 검사
 
    ```bash
-   python3 -m unittest discover -s tests && python3 harness/scripts/check_public_safety.py .
+   python3 -m unittest discover -s tests && python3 harness/scripts/check_public_safety.py --history
    ```
 
 3. **공개 저장소입니다.** 사람 이름, 연락처, 서버 주소·포트·계정, 비밀번호, 발주처 내부 의견, 특정 기관의 고유 데이터는 넣지 않습니다. 사례는 일반화해서 씁니다. 예시 주소는 `192.0.2.10`, `example.com`
 4. 법·기준을 고칠 때는 원문 출처 링크와 확인일을 적고, 원문을 못 본 내용은 "원문 미확인"으로 표시
 5. 문서는 처음 보는 사람이 이해되게 짧게. 낯선 용어는 풀어 씁니다
-6. 하네스는 Python 3 표준 라이브러리만 씁니다(설치 없이 돌아가게)
+6. 하네스는 Python 3.9 이상 표준 라이브러리만 씁니다(설치 없이 돌아가게)
+7. 검사를 더하거나 고치면 시험을 세 가지 넣습니다. 잡아야 할 것, 통과시켜야 할 것, **제대로 보지 못했을 때 통과라고 하지 않는지**
+8. 단계 문서의 나가는 조건을 바꾸면 `examples/`의 같은 단계도 고칩니다(개수가 다르면 시험이 실패함)
 
 ## 라이선스
 

@@ -1,6 +1,9 @@
 {
   "name": "public-web-playbook",
-  "owner": { "name": "public-web-playbook contributors" },
+  "description": "공공·기관 웹사이트를 기획부터 공개까지 만드는 절차, 양식, AI 도구용 스킬과 안전장치",
+  "owner": {
+    "name": "public-web-playbook contributors"
+  },
   "plugins": [
     {
       "name": "public-web-playbook",

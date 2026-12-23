@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """PreToolUse(Write|Edit) 훅: 비밀값 파일과 AI 도구 설정 파일에 쓰는 것을 막는다.
 
-- .env, 키·인증서 파일, credentials, AI 도구 권한 설정 파일 쓰기를 exit 2로 차단
-- .env.example 같은 예시 파일은 허용
+- .env, 키·인증서 파일, credentials, AI 도구 권한 설정 파일, 이 훅 파일 자체에 쓰면 exit 2로 차단
+- .env.example 같은 예시 파일은 허용. 프로젝트의 .npmrc 도 허용(토큰이 들어가면 공개 전 검사가 찾음)
 """
 import json
 import re
 import sys
 
 SENSITIVE = re.compile(
-    r"(\.env(\.[\w-]+)?$|/\.claude/settings(\.local)?\.json$|/\.ssh/|/\.aws/|/\.gnupg/|/\.kube/"
-    r"|\.netrc$|id_rsa|id_ed25519|id_ecdsa|(^|/)credentials(\.\w+)?$|(^|/)secrets?\.(json|ya?ml|toml|env)$"
-    r"|\.(pem|key|p12|pfx|keystore|jks)$)"
+    r"((^|/)\.env(\.[\w.-]+)?$|(^|/)\.envrc$|(^|/)\.claude/settings(\.local)?\.json$|(^|/)\.(ssh|aws|gnupg|kube)/"
+    r"|(^|/)\.(netrc|pypirc)$|^(~|/root|/(home|Users)/[^/]+)/\.npmrc$|(^|/)id_(rsa|dsa|ed25519|ecdsa)$|(^|/)credentials(\.\w+)?$"
+    r"|(^|/)secrets?\.(json|ya?ml|toml|env)$|(^|/)service-account[\w-]*\.json$|\.(pem|key|p12|pfx|keystore|jks)$"
+    r"|(^|/)harness/(hooks|git-hooks)/)"
 )
 TEMPLATE = re.compile(r"\.(example|sample|template)(\.\w+)?$")
 

@@ -26,13 +26,16 @@ description: 웹사이트의 보안·개인정보·접근성 점검 목록을 �
    - 대체 문구·예시 데이터·첫 기동 데이터의 실명·연락처
    - 배포 묶음에 개발용 DB·설정·비밀값
    - 접속기록 항목과 보관 기간, 보관 기간 지난 기록 자동 삭제가 실제로 켜지는지
-5. **처리방침 대조**: 수집 항목·보유 기간·수탁자·파기 방법이 코드·서버 설정값과 같은지. 보관 기간은 `python3 harness/scripts/check_retention.py <대조표.json>`로. 다르면 어느 쪽을 바꿀지 사람에게 묻는다
-6. **비밀값 흔적**: `python3 harness/scripts/check_public_safety.py`(값은 출력하지 않음)
-7. **운영 인계 항목 분리**: 코드로 끝나지 않는 일(점검 주기, 계정 정리, 내부관리계획)
+5. **권한 확인**: `templates/data-and-permissions.md`의 권한표에서 못 하는 일(×)마다 서버가 거절하는 시험이 있는지 본다. 화면에서 단추를 숨긴 것은 막은 것으로 치지 않는다
+6. **처리방침 대조**: 수집 항목·보유 기간·수탁자·파기 방법이 코드·서버 설정값과 같은지. 보관 기간은 `python3 harness/scripts/check_retention.py <대조표.json>`로. 다르거나 "확인 필요"면 어느 쪽을 바꿀지 사람에게 묻는다
+7. **비밀값 흔적**: `python3 harness/scripts/check_public_safety.py --history`(지난 커밋까지, 값은 출력하지 않음). "내용을 보지 못한 파일"은 통과가 아니라 사람이 열어 볼 목록이다
+8. **사고 대응 준비**: 유출 때 판단·통지·신고를 맡을 역할과 순서가 있는지. 기한은 `docs/process/standards.md`의 "사고가 났을 때"
+9. **운영 인계 항목 분리**: 코드로 끝나지 않는 일(점검 주기, 계정 정리, 내부관리계획)
 
 ## 산출물
 
 - `templates/security-checklist.md` 형식의 표(근거 조항, 코드 위치, 상태, 운영 인계). 기능이 있으면 `templates/feature-checklist.md` 묶음 포함
+- 접근성은 `templates/accessibility-checklist.md`(33개 항목마다 통과·실패·해당 없음·못 봄)
 - 진행 기록: "끝낸 수 / 전체 수"
 
 ## 확인 규칙

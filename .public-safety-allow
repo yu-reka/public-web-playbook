@@ -1,3 +1,4 @@
-# check_public_safety.py 허용 목록: 한 줄에 "파일 경로 일부" 또는 "파일:줄"
+# check_public_safety.py 허용 목록. 한 줄에 하나, 저장소 맨 위 기준 경로
+#   docs/a.md   docs/a.md:12   tests/fixtures/   commit:1a2b3c4
 # 시험 코드는 검사기가 찾아야 할 가짜 값을 일부러 담고 있음
 tests/test_harness.py

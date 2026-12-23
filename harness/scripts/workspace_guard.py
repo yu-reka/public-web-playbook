@@ -8,12 +8,14 @@
 - root: 이 행위자가 써야 하는 저장소 폴더(실제 Git 최상위와 같아야 함)
 - allowed_paths: 고쳐도 되는 경로 접두어 목록
 - protected_branches: 직접 커밋하면 안 되는 브랜치
-- 검사 대상 파일: --files 로 주거나, 없으면 스테이징된 파일(git diff --cached)
+- 검사 대상 파일: --files 로 주거나, 없으면 스테이징된 파일(git diff --cached). 옮긴 파일은 옛 자리와 새 자리를 모두 본다
+- 스테이징된 파일이 없으면 막는다. git commit -a 는 검사 뒤에 파일이 더해지므로 git add 를 먼저 한다
 - 통과하면 "guard: pass"를 출력하고 exit 0, 아니면 이유를 출력하고 exit 1
 """
 import argparse
 import json
 import os
+import posixpath
 import subprocess
 import sys
 
@@ -22,7 +24,7 @@ def git(root, *args):
     res = subprocess.run(["git", "-C", root, *args], capture_output=True, text=True)
     if res.returncode != 0:
         raise RuntimeError(res.stderr.strip() or "git 명령 실패")
-    return res.stdout.strip()
+    return res.stdout.strip("\n")
 
 
 def check(conf, actor, cwd, files=None):
@@ -38,12 +40,18 @@ def check(conf, actor, cwd, files=None):
     try:
         branch = git(cwd, "symbolic-ref", "--short", "HEAD")  # 커밋 없는 새 저장소에서도 동작
     except RuntimeError:
-        branch = "(detached HEAD)"
+        branch = None
+        problems.append("브랜치 위에 있지 않습니다(detached HEAD). 커밋이 어느 브랜치에도 남지 않습니다")
     if branch in ws.get("protected_branches", ["main"]):
         problems.append(f"보호 브랜치 '{branch}'에 직접 커밋하려고 합니다. 작업 브랜치를 만드세요")
     if files is None:
-        out = git(cwd, "diff", "--cached", "--name-only")
-        files = [f for f in out.splitlines() if f]
+        files = [f for f in git(cwd, "diff", "--cached", "-z", "--no-renames", "--name-only").split("\0") if f]
+        if not files:
+            problems.append("커밋할 파일이 없습니다(git add 를 먼저 하세요)")
+    else:
+        files = [posixpath.normpath(f) for f in files if f]  # backend/../frontend/a.js
+        if not files:
+            problems.append("--files 뒤에 파일이 없습니다")
     allowed = ws.get("allowed_paths", [])
     for f in files:
         if allowed and not any(f == a.rstrip("/") or f.startswith(a.rstrip("/") + "/") for a in allowed):
@@ -58,8 +66,12 @@ def main(argv=None):
     ap.add_argument("--files", nargs="*", help="검사할 파일(저장소 기준 경로)")
     ap.add_argument("--cwd", default=".")
     args = ap.parse_args(argv)
-    with open(args.config, encoding="utf-8") as fh:
-        conf = json.load(fh)
+    try:
+        with open(args.config, encoding="utf-8") as fh:
+            conf = json.load(fh)
+    except (OSError, ValueError) as e:
+        print(f"guard: 검사하지 못함 — 설정 파일을 읽을 수 없습니다: {e}")
+        return 2
     try:
         problems = check(conf, args.actor, args.cwd, args.files)
     except RuntimeError as e:

@@ -18,14 +18,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # 지난 커밋까지 검사하려면 기록 전체가 필요
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: 하네스 시험
+      - name: 하네스·문서 시험
         run: python3 -m unittest discover -s tests -v
       - name: 공개 전 민감정보 검사
-        run: python3 harness/scripts/check_public_safety.py .
-      - name: 문서 대조일 알림(실패로 막지 않음)
+        run: python3 harness/scripts/check_public_safety.py --history
+      - name: 단계 문서마다 대조일이 적혀 있는지
+        run: python3 harness/scripts/check_doc_freshness.py docs/process --require --days 3650
+      - name: 오래된 문서 알림(실패로 막지 않음)
         run: python3 harness/scripts/check_doc_freshness.py docs --warn
       - name: 스킬 머리말 검사
         run: python3 tests/check_skills.py

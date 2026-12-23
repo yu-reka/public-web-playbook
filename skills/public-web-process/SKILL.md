@@ -19,14 +19,14 @@ description: 공공·기관 웹사이트(공개 사이트 + 관리자 화면) �
 | 6 | 보안 점검 | `docs/process/06-security.md` | `security-privacy-check` |
 | 7 | 배포 준비 | `docs/process/07-deploy.md` | `deploy-rehearsal` |
 | 8 | 인계 | `docs/process/08-handover.md` | `handover-docs` |
-| 9 | 공개 | `docs/process/09-launch.md` | 변경 기록·출시 노트 스킬 |
+| 9 | 공개 | `docs/process/09-launch.md` | 이 스킬로 남은 조건 확인. 변경 안내문은 범용 출시 노트 스킬 |
 | 매 단계 끝 | 회고 | `templates/kpt-retro.md` | `retro-kpt` |
 
 ## 순서
 
 1. 프로젝트의 정의서·이슈·저장소 상태를 읽고 지금 단계를 판단한다. 여러 단계가 겹쳐 있으면 모두 적는다(예: 개발 + QA + 보안 점검)
 2. 해당 단계 문서의 **들어가는 조건**을 확인한다. 빠진 것이 있으면 앞 단계로 돌아갈 일로 적는다
-3. **나가는 조건**을 확인한다. 프로젝트에 복사된 단계 문서가 있으면 `python3 harness/scripts/stage_gate.py <파일>`로 센다
+3. **나가는 조건**을 확인한다. 프로젝트에 복사된 단계 문서가 있으면 `python3 harness/scripts/stage_gate.py <파일>`로 센다. 끝날 때의 값이 2면 "판단할 수 없음"이지 통과가 아니다
 4. 남은 조건마다 다음 할 일 하나와 담당(사람/AI)을 제안한다
 5. 공공 기준이 걸린 조건은 `docs/process/standards.md`의 해당 줄을 함께 보여 준다
 6. 다음 할 일마다 쓸 스킬을 하나만 고른다. 이 플레이북 스킬이 있으면 그것, 없으면 `docs/skill-routing.md`의 단계별 표를 따른다

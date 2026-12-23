@@ -1,6 +1,9 @@
 {
   "name": "public-web-playbook",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "공공 웹사이트 구축 프로세스를 따르게 하는 스킬과 하네스(위험 명령 차단 훅)",
-  "license": "MIT"
+  "license": "MIT",
+  "author": {
+    "name": "public-web-playbook contributors"
+  }
 }

@@ -7,6 +7,7 @@
 #      "나가는 조건" 체크박스가 모두 [x] 인지 확인. 남은 것이 있으면 실패
 #
 # 라벨이 없는 보통 PR에서는 돌지 않습니다(자동 검사 사용량 절약).
+# 지운 파일과 폴더의 README.md 는 보지 않습니다. 한글·공백이 든 파일 이름도 봅니다.
 
 name: stage-gate
 
@@ -35,9 +36,12 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          changed=$(git diff --name-only "$BASE_SHA"...HEAD -- "$STAGE_DIR" | grep '\.md$' || true)
-          if [ -z "$changed" ]; then
+          files=()
+          while IFS= read -r -d '' f; do files+=("$f"); done < <(
+            git diff -z --name-only --diff-filter=d "$BASE_SHA"...HEAD -- "$STAGE_DIR/*.md" ":(exclude)$STAGE_DIR/README.md"
+          )
+          if [ "${#files[@]}" -eq 0 ]; then
             echo "stage-exit 라벨이 있지만 $STAGE_DIR 아래 바뀐 단계 문서가 없습니다. 마치는 단계 문서의 체크박스를 이 PR에서 채우세요."
             exit 1
           fi
-          python3 harness/scripts/stage_gate.py $changed
+          python3 harness/scripts/stage_gate.py "${files[@]}"

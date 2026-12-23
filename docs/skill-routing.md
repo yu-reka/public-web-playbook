@@ -1,6 +1,6 @@
 # 스킬과 에이전트 고르는 법
 
-> 마지막 대조일: 2026-12-22
+> 마지막 대조일: 2026-12-23
 
 AI 코딩 도구에 스킬과 에이전트가 많아지면 두 가지 문제가 생깁니다. 비슷한 스킬 여러 개가 한 요청에 겹쳐 불리고, 단순한 일에도 비싼 에이전트가 돌아 토큰을 씁니다. 이 문서는 그 둘을 막는 규칙입니다. 이 플레이북을 만든 팀이 프로젝트를 마친 뒤 AI 도구 설정을 다시 정비하며 정한 원칙을, 다른 프로젝트에서도 쓸 수 있게 일반화했습니다.
 
@@ -27,9 +27,9 @@ AI 코딩 도구에 스킬과 에이전트가 많아지면 두 가지 문제가 
 | 4 개발 | 범용 단계별 구현 스킬 | 변경 리뷰 스킬, 원인 모를 오류는 진단 스킬 |
 | 5 QA | `qa-gate` | 화면 캡처·계측은 검증 에이전트 |
 | 6 보안 점검 | `security-privacy-check` | 범용 보안 점검 스킬 |
-| 7 배포 준비 | `deploy-rehearsal` | 위험 평가 스킬 |
-| 8 인계 | `handover-docs` | 사용자 매뉴얼은 기술 문서 스킬 |
-| 9 공개 | `public-web-process` | 출시 노트·변경 기록 스킬 |
+| 7 배포 준비 | `deploy-rehearsal` | 출시 점검 스킬(되돌리기·지켜보기 계획), 로그·알림 설계 스킬 |
+| 8 인계 | `handover-docs` | 일반 가이드·튜토리얼은 기술 문서 스킬 |
+| 9 공개 | `public-web-process`(남은 조건 확인) | 변경 안내문은 출시 노트 스킬 |
 | 매 단계 끝 | `retro-kpt` | 주간·월간 보고가 필요하면 현황 보고 스킬 |
 
 단계가 헷갈리면 `public-web-process`부터 부릅니다.
@@ -57,12 +57,13 @@ AI 코딩 도구에 스킬과 에이전트가 많아지면 두 가지 문제가 
 | --- | --- | --- |
 | 프로젝트 정의서·확인 질문 | `templates/project-charter.md`, `templates/open-questions.md` | — |
 | 정식 요구사항서(PRD) | — | PRD 스킬 |
-| 기술 결정 기록 | — | 결정 기록(ADR) 스킬 |
-| 위험 목록 | `templates/risk-register.md` | 위험 평가 스킬 |
+| 결정 기록 | `templates/decision-record.md` | 결정 기록(ADR) 스킬 |
+| 일정·위험표 | `templates/risk-register.md` | `kickoff-scope`. 위험만 깊게 볼 때 위험 평가 스킬 |
 | 주간·월간 현황 보고 | — | 현황 보고 스킬 |
 | 변경 기록·출시 노트 | 이 저장소의 `CHANGELOG.md` 형식 | 출시 노트 스킬 |
 | 운영 인계서 | `templates/handover-runbook.md` | `handover-docs` |
-| 사용자 매뉴얼·가이드 | — | 기술 문서 스킬 |
+| 글 관리 사용 매뉴얼 | `templates/content-manual.md` | `handover-docs` |
+| 그 밖의 가이드·튜토리얼 | — | 기술 문서 스킬 |
 
 ## 4. 에이전트에 일을 나눌 때
 

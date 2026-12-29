@@ -89,6 +89,38 @@ class Docs(unittest.TestCase):
         rows = re.findall(r"^\| [5-8]\.\d+\.\d+ ", read("templates/accessibility-checklist.md"), re.M)
         self.assertEqual(len(rows), 33)
 
+    def test_security_areas(self):
+        rows = re.findall(r"^\| V(\d+) \|", read("templates/security-checklist.md"), re.M)
+        self.assertEqual([int(n) for n in rows], list(range(1, 18)))
+        known = set(re.findall(r"^\| ([SMABN]\d+) \|", read("templates/security-checklist.md") + read("templates/feature-checklist.md"), re.M))
+        section = read("templates/security-checklist.md").split("## 빠진 영역 찾기")[1].split("## 진행 기록")[0]
+        used = set(re.findall(r"(?<![A-Z])[SMABN]\d+", section))
+        self.assertTrue(used)
+        self.assertEqual(used - known, set(), "점검표에 없는 번호를 가리킴")
+
+    def test_evals_match_skills(self):
+        skills = {os.path.basename(os.path.dirname(p)) for p in find("skills/*/SKILL.md")}
+        for path in find("evals/*/prompt.md"):
+            case = os.path.basename(os.path.dirname(path))
+            with self.subTest(case=case):
+                self.assertIn(f"name: {case}\n", read(path))
+                graders = find(f"evals/{case}/graders/*.md")
+                self.assertEqual(len(graders), 1)
+                text = read(graders[0])
+                pattern = re.search(r"^input_match: '(.*)'$", text, re.M).group(1)
+                hit = {s for s in skills if re.search(pattern, json.dumps({"skill": f"public-web-playbook:{s}"}))}
+                if case.startswith("not-"):
+                    self.assertEqual(hit, skills, "새 스킬이 반대 사례에서 빠짐")
+                    self.assertIn("\nmin: 0\nmax: 0\n", text)
+                else:
+                    self.assertEqual(hit, {case.rsplit("-", 1)[0]})
+
+    def test_actions_are_pinned(self):
+        for path in find(".github/workflows/*.yml") + find("harness/ci/*.yml"):
+            for ref in re.findall(r"uses:\s*(\S+)", read(path)):
+                with self.subTest(file=path, action=ref):
+                    self.assertRegex(ref, r"@[0-9a-f]{40}$")
+
     def test_version(self):
         version = json.loads(read(".claude-plugin/plugin.json"))["version"]
         self.assertIn(f"현재 {version}입니다", read("README.md"))

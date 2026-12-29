@@ -58,6 +58,7 @@ AI 코딩 도구에 스킬과 에이전트가 많아지면 두 가지 문제가 
 | 프로젝트 정의서·확인 질문 | `templates/project-charter.md`, `templates/open-questions.md` | — |
 | 정식 요구사항서(PRD) | — | PRD 스킬 |
 | 결정 기록 | `templates/decision-record.md` | 결정 기록(ADR) 스킬 |
+| 위협 모델 | `templates/threat-model.md` | `security-privacy-check`(3단계에서 미리 쓸 때도) |
 | 일정·위험표 | `templates/risk-register.md` | `kickoff-scope`. 위험만 깊게 볼 때 위험 평가 스킬 |
 | 주간·월간 현황 보고 | — | 현황 보고 스킬 |
 | 변경 기록·출시 노트 | 이 저장소의 `CHANGELOG.md` 형식 | 출시 노트 스킬 |

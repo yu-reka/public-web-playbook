@@ -11,6 +11,7 @@ AI 코딩 도구가 프로세스를 지키게 하는 장치입니다. 모두 Pyt
 | [scripts/sync_agent_rules.py](scripts/sync_agent_rules.py) | `CLAUDE.md`를 다른 AI 도구용 `AGENTS.md`로 복사, `--check`로 어긋남 검사 | 규칙을 고칠 때, 자동 검사 |
 | [scripts/workspace_guard.py](scripts/workspace_guard.py) | 맞는 저장소·브랜치·구역인지 확인. 옮긴 파일은 옛 자리도 봄 | 커밋 직전, `&&`로 |
 | [scripts/check_page_complete.py](scripts/check_page_complete.py) | 상태 코드 + `</html>` 끝 태그 + 금지 문구. 다른 주소로 옮겨지면 실패 | QA, 배포 뒤 |
+| [scripts/check_traceability.py](scripts/check_traceability.py) | 정의서의 만들 것 번호(F)가 화면설계서·QA 점검표까지 이어지는지. 화면 없는 필수 기능, 번호 없는 화면, 없는 번호를 찾음 | 2단계·5단계를 마칠 때 |
 | [scripts/ci_budget.py](scripts/ci_budget.py) | 자동 검사 월 사용량이 무료분 안에 드는지 계산, 넘으면 줄이는 방법 | 착수 때, PR이 몰리기 전 |
 | [scripts/check_doc_freshness.py](scripts/check_doc_freshness.py) | 문서 맨 위 "마지막 대조일"이 90일 넘은 문서 | 단계가 끝날 때, 자동 검사에서 알림 |
 | [scripts/check_public_safety.py](scripts/check_public_safety.py) | 비밀값·IP·이메일·전화번호 흔적, 비밀값이 들기 쉬운 파일 이름, 커밋 작성자 메일(값은 출력 안 함). `--history`는 지난 커밋까지, `--staged`는 이번 커밋만 | 공개 저장소 push 전, 배포 묶음 만들 때([허용 목록](#공개-전-검사의-허용-목록)) |

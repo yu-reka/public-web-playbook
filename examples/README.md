@@ -53,8 +53,8 @@ python3 harness/scripts/stage_gate.py examples/youth-center/01-planning/stage-ga
 
 | 단계 | 예시 | 볼 것 |
 | --- | --- | --- |
-| 2. 화면 설계 | [design-notes.md](youth-center/02-design/design-notes.md) | 방문자 질문이 그대로 메뉴 구조가 됨, 화면마다 만들 것 번호, 문서 불일치를 같은 날 정리 |
-| 3. 백엔드·DB | [data-and-privacy.md](youth-center/03-backend/data-and-privacy.md) | 개인정보 항목표가 처리방침의 뼈대, 회원가입을 안 만든 효과 |
+| 2. 화면 설계 | [design-notes.md](youth-center/02-design/design-notes.md) | 방문자 질문이 그대로 메뉴 구조가 됨, 화면마다 만들 것 번호, 빠진 관리자 화면을 추적 검사로 찾음, 문서 불일치를 같은 날 정리 |
+| 3. 백엔드·DB | [data-and-privacy.md](youth-center/03-backend/data-and-privacy.md) | 개인정보 항목표가 처리방침의 뼈대, 회원가입을 안 만든 효과, 무엇이 잘못될 수 있나 네 줄 |
 | 4. 개발 | [work-rules.md](youth-center/04-development/work-rules.md) | 작업 구역 설정, 칸 하나를 한 묶음으로, 자동 검사 비용 계산 |
 | 5. QA | [qa-record.md](youth-center/05-qa/qa-record.md) | 상태 코드 200인데 끊긴 화면을 끝 태그로 잡음, 속도를 고치기 전후로 잼 |
 | 6. 보안 점검 | [security-check.md](youth-center/06-security/security-check.md) | 코드 대조로 찾은 실제 문제 2건, 전체 수가 늘어나는 기록, 사고 대응 순서 |
